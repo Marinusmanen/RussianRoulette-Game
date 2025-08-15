@@ -1,0 +1,69 @@
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
+
+public class PlayerInteraction : MonoBehaviour
+{
+    public float playerReach = 3f;
+    Interactable currentInteractable;
+
+    void Update()
+    {
+        CheckInteraction();
+        if(Input.GetKeyDown(KeyCode.E) && currentInteractable != null)
+        {
+            currentInteractable.Interact();
+        }
+    }
+
+    void CheckInteraction()
+    {
+        RaycastHit hit;
+        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+        //if colliders are in reach
+        if (Physics.Raycast(ray, out hit, playerReach))
+        {
+            if (hit.collider.tag == "Interactable")
+            {
+                Interactable newInteractable = hit.collider.GetComponent<Interactable>();
+
+                // if there us a currentinteractable and it is not the newinteractable
+                if(currentInteractable && newInteractable != currentInteractable)
+                {
+                    currentInteractable.DisableOutline();
+                }
+                if (newInteractable.enabled)
+                {
+                    SetNewCurrentInteractable(newInteractable);
+                }
+                else //if new interactable is not enabled
+                {
+                    DisablecurrentInteractable();
+                }
+            }
+            else //If not an interactable
+            {
+                DisablecurrentInteractable();
+            }
+        }
+        else // if nothing is in reach
+        {
+            DisablecurrentInteractable();
+        }
+    }
+
+
+    void SetNewCurrentInteractable(Interactable newInteractable)
+    {
+        currentInteractable = newInteractable;
+        currentInteractable.EnableOutline();
+    }
+
+    void DisablecurrentInteractable()
+    {
+        if(currentInteractable)
+        {
+            currentInteractable.DisableOutline();
+            currentInteractable = null;
+        }
+    }
+}
