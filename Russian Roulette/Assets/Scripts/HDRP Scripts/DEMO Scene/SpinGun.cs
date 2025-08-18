@@ -4,6 +4,7 @@ using UnityEngine;
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Rigidbody))]
 
+//Dit script moet op de gun (ROTATIE AXIS MOET IN HET MIDEEN VAN DE GUN!!!)
 public class SpinGun : MonoBehaviour
 {
     public float RotatePower;
@@ -93,6 +94,8 @@ public class SpinGun : MonoBehaviour
 
     public void Rotate()
     {
+        //DIT ALS EERSTE AANROEPEN VOOR SPINNING!!
+
         if (!isRotating)
         {
             /*
