@@ -40,13 +40,15 @@ public class SpinGun : MonoBehaviour
 
     public void StartRotate()
     {
+        //DIT ALS EERSTE AANROEPEN VOOR SPINNING!!
+
         // Altijd de Rigidbody ophalen vanaf de root object
         if (rb == null)
         {
             rb = GetComponentInParent<Rigidbody>(); // <== belangrijk
             if (rb == null)
             {
-                //Debug.LogError("StartRotate: Geen Rigidbody gevonden in parent chain van " + gameObject.name);
+                Debug.LogError("StartRotate: Geen Rigidbody gevonden in parent chain van " + gameObject.name);
                 return;
             }
         }
@@ -56,8 +58,8 @@ public class SpinGun : MonoBehaviour
         Debug.Log("has started = " + hasStarted);
 
         float randomYRotation = UnityEngine.Random.Range(0f, 360f);
-        transform.rotation = Quaternion.Euler(0, randomYRotation, 0);
-        //transform.position = new Vector3(2, 1, 1);
+        transform.rotation = Quaternion.Euler(0, randomYRotation, -90);
+        transform.position = new Vector3(2.597f, 0.8479f, 0.554f);
 
         Rotate();
     }
@@ -66,39 +68,35 @@ public class SpinGun : MonoBehaviour
     {
         if (!hasStarted || rb == null) return;
 
-        if (rb.angularVelocity.magnitude > 0)
+        Vector3 angVel = rb.angularVelocity;
+
+        // alleen Y-rotatie behouden
+        angVel = new Vector3(0, angVel.y, 0);
+
+        if (Mathf.Abs(angVel.y) > 0f)
+        {
+            // afremmen gun
+            angVel.y = Mathf.MoveTowards(angVel.y, 0f, StopPower * Time.deltaTime);
+
+            rb.angularVelocity = angVel;
+        }
+
+        if (Mathf.Approximately(rb.angularVelocity.y, 0f) && isRotating)
+        {
+            timer += Time.deltaTime;
+
+            if (timer >= 0.5f)
             {
-                rb.angularVelocity -= Vector3.one * StopPower * Time.deltaTime;
-
-                if (rb.angularVelocity.magnitude < 0.1f)
-                {
-                    rb.angularVelocity = Vector3.zero;
-                }
-                else
-                {
-                    rb.angularVelocity = Vector3.ClampMagnitude(rb.angularVelocity, 1440);
-                }
+                ChoosePlayer();
+                timer = 0;
             }
-
-            if (rb.angularVelocity.magnitude == 0 && isRotating)
-            {
-                timer += Time.deltaTime;
-
-                if (timer >= 0.5f)
-                {
-                    ChoosePlayer();
-                    timer = 0;
-                }
-            }
+        }
     }
 
     public void Rotate()
     {
-        //DIT ALS EERSTE AANROEPEN VOOR SPINNING!!
-
         if (!isRotating)
         {
-            /*
             if (rb == null)
             {
                 Debug.LogError("Rigidbody is null. Ensure the Rigidbody component is attached to the GameObject.");
@@ -110,9 +108,9 @@ public class SpinGun : MonoBehaviour
                 Debug.LogError("RotatePower is not set or is too low. Set a positive value in the Inspector.");
                 return;
             }
-            */
+
             isRotating = true;
-            rb.AddTorque(Vector3.up * RotatePower, ForceMode.Impulse);
+            rb.AddTorque(Vector3.up * RotatePower, ForceMode.VelocityChange);
             Debug.Log("Torque applied: " + (Vector3.up * RotatePower));
         }
     }
@@ -121,55 +119,55 @@ public class SpinGun : MonoBehaviour
     {
         float rotationY = transform.eulerAngles.y;
 
-        if (rotationY > 90 && rotationY <= 270)
+        if (rotationY > 0 && rotationY <= 180)
         {
-            //Debug.Log("Player is chosen");
-            GameManager.Instance.PlayerChosen = true;
+            Debug.Log("Player is chosen");
+            //GameManager.Instance.PlayerChosen = true;
             hasStarted = false;
         }
-        else if (rotationY > 0 && rotationY <= 90 || rotationY > 270 && rotationY < 360)
+        else if (rotationY >180 && rotationY < 360)
         {
-            //Debug.Log("Enemy is chosen");
-            GameManager.Instance.EnemyChosen = true;
+            Debug.Log("Enemy is chosen");
+            //GameManager.Instance.EnemyChosen = true;
             hasStarted = false;
         }
 
         isRotating = false;
     }
-    public void GunPickUp()
-    {
-        if (rb == null)
-            rb = GetComponent<Rigidbody>();
-
-        if (GunInHand == null)
-        {
-            Debug.LogError("GunInHand is niet toegewezen!");
-            return;
-        }
-
-        // Animator uitschakelen zodat die geen controle meer heeft over de transform
-        Animator animator = GetComponent<Animator>();
-        if (animator != null)
-        {
-            animator.enabled = false;
-            Debug.Log("Animator uitgeschakeld op: " + gameObject.name);
-        }
-
-        rb.linearVelocity = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
-        rb.isKinematic = true;
-
-        transform.parent = null;
-        transform.SetPositionAndRotation(GunInHand.position, GunInHand.rotation);
-        transform.SetParent(GunInHand);
-
-        InHand = true;
-
-        Debug.Log("Gameobject opgepakt en juist geplaatst.");
-
-    }
-
 }
+
+    //public void GunPickUp()
+    //{
+    //    if (rb == null)
+    //        rb = GetComponent<Rigidbody>();
+
+    //    if (GunInHand == null)
+    //    {
+    //        Debug.LogError("GunInHand is niet toegewezen!");
+    //        return;
+    //    }
+
+    //    // Animator uitschakelen zodat die geen controle meer heeft over de transform
+    //    Animator animator = GetComponent<Animator>();
+    //    if (animator != null)
+    //    {
+    //        animator.enabled = false;
+    //        Debug.Log("Animator uitgeschakeld op: " + gameObject.name);
+    //    }
+
+    //    rb.linearVelocity = Vector3.zero;
+    //    rb.angularVelocity = Vector3.zero;
+    //    rb.isKinematic = true;
+
+    //    transform.parent = null;
+    //    transform.SetPositionAndRotation(GunInHand.position, GunInHand.rotation);
+    //    transform.SetParent(GunInHand);
+
+    //    InHand = true;
+
+    //    Debug.Log("Gameobject opgepakt en juist geplaatst.");
+
+    //}
 
 
 

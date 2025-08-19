@@ -2,15 +2,30 @@ using UnityEngine;
 
 public class GameManagerDEMO : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public static GameManagerDEMO Instance;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+    }
     void Start()
     {
-        
+
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if(Input.GetKeyDown(KeyCode.F1))
+        {
+            SpinGun.Instance.StartRotate();
+        }
+    }
+
+    public void DestroyGO()
+    {
+        Destroy(gameObject);
     }
 }

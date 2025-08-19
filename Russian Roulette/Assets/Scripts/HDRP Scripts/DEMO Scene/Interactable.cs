@@ -7,6 +7,8 @@ using TMPro;
 
 public class Interactable : MonoBehaviour
 {
+    //Dit script moet op en interactible! en het object moet een collider en tag naam met "Interactable" hebben!
+
     Outline outline;
     public string message;
     [SerializeField] TMP_Text InteractText;

@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PlayerInteraction : MonoBehaviour
 {
+    //Dit script moet op de Player camera!
+
     public float playerReach = 3f;
     Interactable currentInteractable;
 
