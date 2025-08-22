@@ -1,18 +1,38 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GunMechanism : MonoBehaviour
 {
     [Header("Gun Settings")]
-    public bool eightChamberMode = false; // Schakel tussen 6 of 8 chambers
-    [Range(1, 5)] public int bulletsToLoad = 2; // Hoeveel kogels worden geladen
+    public bool eightChamberMode = false;
+    [Range(1, 5)] public int bulletsToLoad = 2;
 
     [Header("References")]
-    public GameObject[] bulletVisuals; // Array van bullet prefabs (kan 6 of 8 zijn, of meer)
+    public GameObject[] bulletVisuals;
+    public Image[] DebugBulletChecker;
+    public Image DebugCurrentChamber;
+
+    [Header("Audio")]
+    public AudioSource ShootAudio;
+    public AudioSource GlockAudio;
 
     private List<int> chamberIndices = new List<int>();
     private List<int> loadedChamberIndices = new List<int>();
     private int currentChamberIndex = 0;
+
+    //Vaste Y-posities per chamber (0 t/m 7)
+    private readonly float[] chamberYPositions = new float[]
+    {
+        123.2f,   // chamber 0
+        97.3f,    // chamber 1
+        70.4f,    // chamber 2
+        42.4f,    // chamber 3
+        14.6f,    // chamber 4
+        -13.6f,   // chamber 5
+        -68.1f,   // chamber 6
+        -98.9f    // chamber 7
+    };
 
     public static GunMechanism Instance;
 
@@ -31,24 +51,21 @@ public class GunMechanism : MonoBehaviour
 
     void Start()
     {
-        LoadChambers(); // bij start meteen laden
+        LoadChambers();
+        UpdateChamberIndicator(); // pijltje meteen goed zetten
     }
 
     void Update()
     {
-        //DEBUG: met F2 opnieuw randomizen
         if (Input.GetKeyDown(KeyCode.F2))
         {
             Debug.Log("Re-randomizing chambers (Debug F2)...");
             LoadChambers();
         }
 
-        if (SpinGun.Instance != null && SpinGun.Instance.InHand)
+        if (Input.GetKeyDown(KeyCode.F3))
         {
-            if (Input.GetMouseButtonDown(0))
-            {
-                FireGun();
-            }
+            FireGun();
         }
     }
 
@@ -71,13 +88,23 @@ public class GunMechanism : MonoBehaviour
             loadedChamberIndices.Add(chamber);
         }
 
+        //3D bullets
         for (int i = 0; i < bulletVisuals.Length; i++)
         {
             bool active = i < totalChambers && loadedChamberIndices.Contains(i);
             bulletVisuals[i].SetActive(active);
         }
 
-        currentChamberIndex = 0; // reset naar begin
+        //UI bullets
+        for (int i = 0; i < DebugBulletChecker.Length; i++)
+        {
+            bool active = i < totalChambers && loadedChamberIndices.Contains(i);
+            DebugBulletChecker[i].enabled = active;
+        }
+
+        currentChamberIndex = 0;
+        UpdateChamberIndicator();
+
         Debug.Log("Loaded bullets into chambers: " + string.Join(", ", loadedChamberIndices));
     }
 
@@ -92,13 +119,29 @@ public class GunMechanism : MonoBehaviour
             Debug.Log("BANG! Bullet fired.");
             loadedChamberIndices.Remove(currentChamberIndex);
             bulletVisuals[currentChamberIndex].SetActive(false);
+            DebugBulletChecker[currentChamberIndex].enabled = false;
+
+            ShootAudio.Play();
         }
         else
         {
             Debug.Log("Click. No bullet.");
+            GlockAudio.Play();
         }
 
         currentChamberIndex = (currentChamberIndex + 1) % totalChambers;
+        UpdateChamberIndicator();
+    }
+
+    void UpdateChamberIndicator()
+    {
+        if (DebugCurrentChamber == null) return;
+
+        float yPos = chamberYPositions[currentChamberIndex];
+
+        Vector3 newPos = DebugCurrentChamber.rectTransform.localPosition;
+        newPos.y = yPos;
+        DebugCurrentChamber.rectTransform.localPosition = newPos;
     }
 
     int GetRandomChamber()
@@ -109,5 +152,7 @@ public class GunMechanism : MonoBehaviour
         return chosenChamber;
     }
 }
+
+
 
 
