@@ -4315,6 +4315,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -80.534
       objectReference: {fileID: 0}
+    - target: {fileID: 3722751862903820435, guid: bc973a3f24cedb84a816e6794168dd37, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3722751862903820435, guid: bc973a3f24cedb84a816e6794168dd37, type: 3}
+      propertyPath: m_UpdateMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4027828619066729033, guid: bc973a3f24cedb84a816e6794168dd37, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.9521537
