@@ -224,7 +224,7 @@ Light:
   serializedVersion: 11
   m_Type: 3
   m_Color: {r: 0.6808472, g: 0.9622642, b: 0.7582887, a: 1}
-  m_Intensity: 19519.166
+  m_Intensity: 6491.0767
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208

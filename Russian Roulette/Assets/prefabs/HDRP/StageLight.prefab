@@ -44,9 +44,9 @@ Light:
   serializedVersion: 11
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 10957.911
+  m_Intensity: 8896.608
   m_Range: 15
-  m_SpotAngle: 121.101456
+  m_SpotAngle: 136.09088
   m_InnerSpotAngle: 18.673399
   m_CookieSize: 10
   m_Shadows:
@@ -117,7 +117,7 @@ MonoBehaviour:
   m_LightUnit: 0
   m_LuxAtDistance: 1
   m_Intensity: 0
-  m_InnerSpotPercent: 81.9493
+  m_InnerSpotPercent: 81.642845
   m_SpotIESCutoffPercent: 100
   m_LightDimmer: 1
   m_VolumetricDimmer: 15.19
