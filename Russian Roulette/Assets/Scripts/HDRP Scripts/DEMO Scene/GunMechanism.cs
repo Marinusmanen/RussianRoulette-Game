@@ -5,7 +5,7 @@ public class GunMechanism : MonoBehaviour
 {
     [Header("Gun Settings")]
     public bool eightChamberMode = false; // Schakel tussen 6 of 8 chambers
-    [Range(1, 8)] public int bulletsToLoad = 2; // Hoeveel kogels worden geladen
+    [Range(1, 5)] public int bulletsToLoad = 2; // Hoeveel kogels worden geladen
 
     [Header("References")]
     public GameObject[] bulletVisuals; // Array van bullet prefabs (kan 6 of 8 zijn, of meer)
