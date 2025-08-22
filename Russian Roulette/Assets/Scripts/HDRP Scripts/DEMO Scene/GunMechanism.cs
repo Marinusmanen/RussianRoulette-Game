@@ -5,12 +5,17 @@ using UnityEngine.UI;
 public class GunMechanism : MonoBehaviour
 {
     [Header("Gun Settings")]
+    [Tooltip("EightChamber mode toggle (HardMode)")]
     public bool eightChamberMode = false;
+    [Tooltip("Hoeveel bulets er geladen worden. 5 is max.")]
     [Range(1, 5)] public int bulletsToLoad = 2;
 
     [Header("References")]
+    [Tooltip("De bullet prefabs, !!!8 maximaal!!!")]
     public GameObject[] bulletVisuals;
+    [Tooltip("Images die aangeven waar de bullets zitten !!!Alleen Debug!!!")]
     public Image[] DebugBulletChecker;
+    [Tooltip("Image die laat zien welke chamber er nu aanzet is !!Alleen Debug!!!")]
     public Image DebugCurrentChamber;
 
     [Header("Audio")]
