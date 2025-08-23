@@ -17,6 +17,9 @@ public class GunMechanism : MonoBehaviour
     public Image[] DebugBulletChecker;
     [Tooltip("Image die laat zien welke chamber er nu aanzet is !!Alleen Debug!!!")]
     public Image DebugCurrentChamber;
+    [Tooltip("De state van de gun")]
+    public enum GunState { PlayerTurn, Enemyturn, NoSpin, Deciding }
+    public GunState Gunstate;
 
     [Header("Audio")]
     public AudioSource ShootAudio;
@@ -58,6 +61,7 @@ public class GunMechanism : MonoBehaviour
     {
         LoadChambers();
         UpdateChamberIndicator(); // pijltje meteen goed zetten
+        Gunstate = GunState.NoSpin;
     }
 
     void Update()
@@ -71,6 +75,22 @@ public class GunMechanism : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F3))
         {
             FireGun();
+        }
+
+        switch (Gunstate)
+        {
+            case GunState.PlayerTurn:
+                PlayerTurn();
+                break;
+            case GunState.Enemyturn:
+                EnemyTurn();
+                break;
+            case GunState.NoSpin:
+                // Niks doen
+                break;
+            case GunState.Deciding:
+                // Spinning
+            break;
         }
     }
 
@@ -155,6 +175,14 @@ public class GunMechanism : MonoBehaviour
         int chosenChamber = chamberIndices[randomIndex];
         chamberIndices.RemoveAt(randomIndex);
         return chosenChamber;
+    }
+    void PlayerTurn()
+    {
+        // Player turn logic here
+    }
+    void EnemyTurn()
+    {
+        // Enemy turn logic here
     }
 }
 

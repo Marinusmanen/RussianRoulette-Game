@@ -26,6 +26,7 @@ public class GameManagerDEMO : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F1))
         {
             SpinGun.Instance.StartRotate();
+            GunMechanism.Instance.Gunstate = GunMechanism.GunState.Deciding;
         }
 
         if (Input.GetKeyDown(KeyCode.F11))

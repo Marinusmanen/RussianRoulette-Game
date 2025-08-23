@@ -2297,6 +2297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAIScript
   enemyState: 0
+  animator: {fileID: 0}
 --- !u!1 &1074501460
 GameObject:
   m_ObjectHideFlags: 0
@@ -6014,6 +6015,7 @@ MonoBehaviour:
   - {fileID: 771706863}
   - {fileID: 168955864}
   DebugCurrentChamber: {fileID: 1081634870}
+  Gunstate: 2
   ShootAudio: {fileID: 1531611122}
   GlockAudio: {fileID: 1084105639}
 --- !u!4 &9179017851620415943

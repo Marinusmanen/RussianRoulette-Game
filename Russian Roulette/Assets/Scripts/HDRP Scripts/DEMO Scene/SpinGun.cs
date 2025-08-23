@@ -122,13 +122,13 @@ public class SpinGun : MonoBehaviour
         if (rotationY > 0 && rotationY <= 180)
         {
             Debug.Log("Player is chosen");
-            //GameManager.Instance.PlayerChosen = true;
+            GunMechanism.Instance.Gunstate = GunMechanism.GunState.PlayerTurn;
             hasStarted = false;
         }
         else if (rotationY >180 && rotationY < 360)
         {
             Debug.Log("Enemy is chosen");
-            //GameManager.Instance.EnemyChosen = true;
+            GunMechanism.Instance.Gunstate = GunMechanism.GunState.Enemyturn;
             hasStarted = false;
         }
 
