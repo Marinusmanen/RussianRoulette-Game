@@ -123,12 +123,14 @@ public class SpinGun : MonoBehaviour
         {
             Debug.Log("Player is chosen");
             GunMechanism.Instance.Gunstate = GunMechanism.GunState.PlayerTurn;
+            FadeEffect.Instance.ShowImage1();
             hasStarted = false;
         }
         else if (rotationY >180 && rotationY < 360)
         {
             Debug.Log("Enemy is chosen");
             GunMechanism.Instance.Gunstate = GunMechanism.GunState.Enemyturn;
+            FadeEffect.Instance.ShowImage2();
             hasStarted = false;
         }
 

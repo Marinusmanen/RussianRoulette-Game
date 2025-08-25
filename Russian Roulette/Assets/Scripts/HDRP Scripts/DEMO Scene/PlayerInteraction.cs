@@ -7,13 +7,22 @@ public class PlayerInteraction : MonoBehaviour
 
     public float playerReach = 3f;
     Interactable currentInteractable;
+    [SerializeField] private PickupGun pickupGun;
 
     void Update()
     {
         CheckInteraction();
-        if(Input.GetKeyDown(KeyCode.E) && currentInteractable != null)
+
+        if (Input.GetKeyDown(KeyCode.E) && currentInteractable != null)
         {
-            currentInteractable.Interact();
+            if (currentInteractable.CompareTag("Gun") && GunMechanism.Instance.Gunstate == GunMechanism.GunState.PlayerTurn)
+            {
+                pickupGun.gunPickedUp = PickupGun.GunPickedUp.Player;
+            }
+            else if (currentInteractable.CompareTag("Interactable"))
+            {
+                currentInteractable.Interact();
+            }
         }
     }
 
@@ -24,7 +33,7 @@ public class PlayerInteraction : MonoBehaviour
         //if colliders are in reach
         if (Physics.Raycast(ray, out hit, playerReach))
         {
-            if (hit.collider.tag == "Interactable")
+            if (hit.collider.CompareTag("Interactable") || hit.collider.CompareTag("Gun"))
             {
                 Interactable newInteractable = hit.collider.GetComponent<Interactable>();
 

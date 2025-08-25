@@ -28,6 +28,7 @@ public class GunMechanism : MonoBehaviour
     private List<int> chamberIndices = new List<int>();
     private List<int> loadedChamberIndices = new List<int>();
     private int currentChamberIndex = 0;
+    private PickupGun pickupGun;
 
     //Vaste Y-posities per chamber (0 t/m 7)
     private readonly float[] chamberYPositions = new float[]
@@ -62,19 +63,24 @@ public class GunMechanism : MonoBehaviour
         LoadChambers();
         UpdateChamberIndicator(); // pijltje meteen goed zetten
         Gunstate = GunState.NoSpin;
+
+        pickupGun = GetComponentInParent<PickupGun>();
     }
 
     void Update()
     {
+        //randomize bullets
         if (Input.GetKeyDown(KeyCode.F2))
         {
             Debug.Log("Re-randomizing chambers (Debug F2)...");
             LoadChambers();
         }
 
-        if (Input.GetKeyDown(KeyCode.F3))
+        //shoot gun
+        if (Input.GetKeyDown(KeyCode.F3) && pickupGun.gunPickedUp == PickupGun.GunPickedUp.Player && pickupGun.gunShot == PickupGun.GunShot.NotShot)
         {
             FireGun();
+            pickupGun.gunShot = PickupGun.GunShot.Shot;
         }
 
         switch (Gunstate)
