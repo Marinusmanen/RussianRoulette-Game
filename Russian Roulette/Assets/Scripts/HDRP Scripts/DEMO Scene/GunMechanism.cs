@@ -178,13 +178,10 @@ public class GunMechanism : MonoBehaviour
             if (before < DebugBulletChecker.Length) DebugBulletChecker[before].enabled = false;
 
             if (ShootAudio != null) ShootAudio.Play();
-
-            Debug.Log("BANG! Bullet fired.");
         }
         else
         {
             if (GlockAudio != null) GlockAudio.Play();
-            Debug.Log("Click. No bullet.");
         }
 
         currentChamberIndex = (currentChamberIndex + 1) % totalChambers;

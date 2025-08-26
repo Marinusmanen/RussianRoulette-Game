@@ -5,7 +5,7 @@ using UnityEngine;
 // Volledig aanpasbaar!!
 public class EnemyAIScript : MonoBehaviour
 {
-    private enum EnemyState { Idle, PickupGun, Deciding, ShootSelf, ShootPlayer, Death, ReturningGun }
+    private enum EnemyState { Idle, PickupGun, Deciding, ShootSelf, ShootPlayer, Death, GlockGun, ReturningGun, ReturningGunPlayer }
     [SerializeField] private EnemyState enemyState;
 
     [Header("References")]
@@ -14,7 +14,7 @@ public class EnemyAIScript : MonoBehaviour
     [SerializeField] private PickupGun pickupGun;
 
     [Header("Tempo & Feel")]
-    [SerializeField] private Vector2 thinkTimeRange = new Vector2(1.4f, 3.0f);
+    [SerializeField] private Vector2 thinkTimeRange = new Vector2(3.0f, 4.0f);
     [SerializeField, Tooltip("Kans dat de AI 'de tel kwijtraakt' per beurt")]
     private float loseCountChance = 0.18f;
     [SerializeField, Tooltip("Kans dat hij gewoon random kiest (impuls)")]
@@ -92,12 +92,18 @@ public class EnemyAIScript : MonoBehaviour
             case EnemyState.Death:
                 Death();
                 break;
+            case EnemyState.GlockGun:
+                GlockGun();
+                break;
             case EnemyState.ReturningGun:
                 ReturningGun();
                 break;
+            case EnemyState.ReturningGunPlayer:
+                ReturningGunPlayer();
+                break;
         }
 
-        if(gun.Gunstate == GunMechanism.GunState.Enemyturn)
+        if (gun != null && gun.Gunstate == GunMechanism.GunState.Enemyturn && enemyState == EnemyState.Idle)
         {
             ChangeState(EnemyState.PickupGun);
         }
@@ -122,27 +128,20 @@ public class EnemyAIScript : MonoBehaviour
     {
         //ROEP DIT AAN ALS ENEMY AAN DE BEURT IS!!!
         if (animator) animator.SetTrigger("Idle_Pickup");
-        //if (animator) animator.ResetTrigger("State_Idle");
 
         pickupGun.gunPickedUp = PickupGun.GunPickedUp.Enemy;
     }
 
     public void Decide()
     {
-        if (animator) animator.ResetTrigger("Idle_Pickup");
         if (animator) animator.SetTrigger("Pickup_Decide");
 
-        stateTimer -= Time.deltaTime;
-        if (stateTimer <= 0f)
-        {
-            // “nadenken”
-            ChangeState(EnemyState.Deciding, RandomRange(thinkTimeRange.x, thinkTimeRange.y));
-        }
+        ChangeState(EnemyState.Deciding, RandomRange(thinkTimeRange.x, thinkTimeRange.y));
     }
 
     private void Deciding()
     {
-        //if (animator) animator.SetTrigger("State_Think");
+        Debug.Log("Enemy is Deciding");
 
         stateTimer -= Time.deltaTime;
         if (stateTimer > 0f) return;
@@ -151,7 +150,7 @@ public class EnemyAIScript : MonoBehaviour
         if (RandomValue() < randomChoiceChance)
         {
             bool shootPlayer = RandomValue() < 0.5f;
-            ChangeState(shootPlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, RandomRange(0.2f, 0.6f));
+            ChangeState(shootPlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, RandomRange(3.0f, 4.0f));
             return;
         }
 
@@ -203,53 +202,113 @@ public class EnemyAIScript : MonoBehaviour
             choosePlayer = RandomValue() < bias;
         }
 
-        ChangeState(choosePlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, RandomRange(0.2f, 0.6f));
+        ChangeState(choosePlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, 1.0f);
     }
 
     private void ShootSelf()
     {
+        Debug.Log("Enemy SHoots Self");
+
+        stateTimer -= Time.deltaTime;
+        if (stateTimer > 0f) return;
+
         if (animator) animator.SetTrigger("Decide_Self");
-        if (animator) animator.ResetTrigger("Pickup_Decide");
 
         //Schiet op zichself
         var result = gun != null ? gun.Fire() : default;
 
         if (result.bulletFired)
         {
-            ChangeState(EnemyState.Death, 0.6f);
+            ChangeState(EnemyState.Death, 3.0f);
         }
         else
         {
-            ChangeState(EnemyState.ReturningGun, 0.9f);
+            ChangeState(EnemyState.GlockGun, 4.0f);
         }
     }
 
     private void ShootPlayer()
     {
-        if (animator) animator.SetTrigger("State_ShootPlayer");
+        Debug.Log("Enemy SHoots Player");
+
+        stateTimer -= Time.deltaTime;
+        if (stateTimer > 0f) return;
+
+        if (animator) animator.SetTrigger("Decide_Player");
 
         var result = gun != null ? gun.Fire() : default;
 
         //Logica Speler dood
 
-        ChangeState(EnemyState.ReturningGun, 0.9f);
+        ChangeState(EnemyState.ReturningGunPlayer, 4.0f);
     }
 
     private void Death()
     {
-        if (animator) animator.SetTrigger("State_Death");
+        stateTimer -= Time.deltaTime;
+        if (stateTimer > 0f) return;
+
+        if (animator) animator.SetTrigger("Self_Shoot");
         //stop AI
+    }
+
+    private void GlockGun()
+    {
+        stateTimer -= Time.deltaTime;
+        if (stateTimer > 0f) return;
+
+        if (animator) animator.SetTrigger("Self_Glock");
+
+        ChangeState(EnemyState.ReturningGun, 4.0f);
     }
 
     private void ReturningGun()
     {
-        if (animator) animator.SetTrigger("State_ReturnGun");
+        stateTimer -= Time.deltaTime;
+        if (stateTimer > 0f) return;
+
+        if (animator) animator.SetTrigger("Glock_Return");
+
+        ResetTriggers();
+        gun.Gunstate = GunMechanism.GunState.NoSpin;
+        pickupGun.gunPickedUp = PickupGun.GunPickedUp.Notpickedup;
 
         stateTimer -= Time.deltaTime;
         if (stateTimer <= 0f)
         {
             //einde beurt, terug naar idle (nieuwe ronde)
-            ChangeState(EnemyState.Idle, RandomRange(0.8f, 1.4f));
+            ChangeState(EnemyState.Idle, RandomRange(2.0f, 3.0f));
+        }
+    }
+
+    private void ReturningGunPlayer()
+    {
+        stateTimer -= Time.deltaTime;
+        if (stateTimer > 0f) return;
+
+        if (animator) animator.SetTrigger("Player_Return");
+
+        ResetTriggers();
+        gun.Gunstate = GunMechanism.GunState.NoSpin;
+        pickupGun.gunPickedUp = PickupGun.GunPickedUp.Notpickedup;
+
+        stateTimer -= Time.deltaTime;
+        if (stateTimer <= 0f)
+        {
+            //einde beurt, terug naar idle (nieuwe ronde)
+            ChangeState(EnemyState.Idle, RandomRange(2.0f, 3.0f));
+        }
+    }
+
+    void ResetTriggers()
+    {
+        //Reset alle Animator Triggers
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
+        {
+            if (parameter.type == AnimatorControllerParameterType.Trigger)
+            {
+                animator.ResetTrigger(parameter.name);
+            }
         }
     }
 
