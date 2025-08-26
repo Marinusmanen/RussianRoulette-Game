@@ -13,6 +13,7 @@ public class PickupGun : MonoBehaviour
     [Header("Transforms")]
     [SerializeField] private Transform PlayerhandTransform;
     [SerializeField] private Transform TableTransform;
+    [SerializeField] private Transform EnemyhandTransform;
 
     [Header("GunAnimationSmoothings")]
     [SerializeField] private float duration = 0.1f;
@@ -32,7 +33,7 @@ public class PickupGun : MonoBehaviour
                 GunToPlayer();
                 break;
             case GunPickedUp.Enemy:
-                //Logic
+                GunToEnemy();
                 break;
             case GunPickedUp.Notpickedup:
                 //Not picked up
@@ -71,6 +72,16 @@ public class PickupGun : MonoBehaviour
             transform.DOMove(PlayerhandTransform.position, duration).SetEase(easeType);
 
             transform.DORotateQuaternion(PlayerhandTransform.rotation, duration).SetEase(easeType);
+        }
+    }
+
+    void GunToEnemy()
+    {
+        if (EnemyhandTransform != null)
+        {
+            transform.DOMove(EnemyhandTransform.position, duration).SetEase(easeType);
+
+            transform.DORotateQuaternion(EnemyhandTransform.rotation, duration).SetEase(easeType);
         }
     }
 }
