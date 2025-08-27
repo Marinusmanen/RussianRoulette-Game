@@ -1,4 +1,6 @@
 using DG.Tweening;
+using JetBrains.Annotations;
+using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -49,18 +51,18 @@ public class PickupGun : MonoBehaviour
                 //Logic
                 break;
         }
+    }
 
-        //Put down the gun
-        if(gunPickedUp == GunPickedUp.Player && Input.GetKeyDown(KeyCode.E) && gunShot == GunShot.Shot)
+    //Gun neerleggen Enemy en Speler
+    public void ReturnGun()
+    {
+        if (TableTransform != null)
         {
-            if (TableTransform != null)
-            {
-                transform.DOMove(TableTransform.position, duration).SetEase(easeType);
+            transform.DOMove(TableTransform.position, duration).SetEase(easeType);
 
-                transform.DORotateQuaternion(TableTransform.rotation, duration).SetEase(easeType);
+            transform.DORotateQuaternion(TableTransform.rotation, duration).SetEase(easeType);
 
-                gunPickedUp = GunPickedUp.Notpickedup;
-            }
+            gunPickedUp = GunPickedUp.Notpickedup;
         }
     }
 

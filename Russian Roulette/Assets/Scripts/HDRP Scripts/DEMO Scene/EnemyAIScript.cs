@@ -45,6 +45,8 @@ public class EnemyAIScript : MonoBehaviour
     private int initialBullets;           // beginwaarde (van de gun), aangenomen bekend
     private bool lastShotWasBullet;
 
+    private bool CheckDecideAnim;
+
     void Start()
     {
         enemyState = EnemyState.Idle;
@@ -72,37 +74,56 @@ public class EnemyAIScript : MonoBehaviour
 
     void Update()
     {
+        //timer voor als state verandert mag worden
+        if (stateTimer > 0f)
+        {
+            stateTimer -= Time.deltaTime;
+            if (stateTimer > 0f) return;
+        }
+
+        //na de timer voer een state uit.
         switch (enemyState)
         {
             case EnemyState.Idle:
                 Idle();
+                Debug.Log("Nu is Idle");
                 break;
             case EnemyState.PickupGun:
+                //VERANDER NAAR DEZE STATE ALS ENEMY AAN DE BEURT IS (START)
+                Debug.Log("Nu is Pickup");
                 PickUpGun();
                 break;
             case EnemyState.Deciding:
+                Debug.Log("Nu is Deciding");
                 Deciding();
                 break;
             case EnemyState.ShootSelf:
+                Debug.Log("Nu is Shootself");
                 ShootSelf();
                 break;
             case EnemyState.ShootPlayer:
+                Debug.Log("Nu is Shootplayer");
                 ShootPlayer();
                 break;
             case EnemyState.Death:
+                Debug.Log("Nu is Death");
                 Death();
                 break;
             case EnemyState.GlockGun:
+                Debug.Log("Nu is GlockGun");
                 GlockGun();
                 break;
             case EnemyState.ReturningGun:
-                ReturningGun();
+                Debug.Log("Nu is Returningun");
+                //ReturningGun();
                 break;
             case EnemyState.ReturningGunPlayer:
+                Debug.Log("Nu is ReturningunPlayer");
                 ReturningGunPlayer();
                 break;
         }
 
+        //Als enemy aan de beurt is en idle is, dan de gun pakken
         if (gun != null && gun.Gunstate == GunMechanism.GunState.Enemyturn && enemyState == EnemyState.Idle)
         {
             ChangeState(EnemyState.PickupGun);
@@ -126,15 +147,22 @@ public class EnemyAIScript : MonoBehaviour
 
     private void PickUpGun()
     {
-        //ROEP DIT AAN ALS ENEMY AAN DE BEURT IS!!!
+        ResetTriggers();
+
+        if (animator) animator.SetTrigger("State_Idle");
         if (animator) animator.SetTrigger("Idle_Pickup");
 
         pickupGun.gunPickedUp = PickupGun.GunPickedUp.Enemy;
+
+        //verander naar beslissen
+        ChangeState(EnemyState.Deciding, RandomRange(thinkTimeRange.x, thinkTimeRange.y));
     }
 
     public void Decide()
     {
         if (animator) animator.SetTrigger("Pickup_Decide");
+
+        CheckDecideAnim = false;
 
         ChangeState(EnemyState.Deciding, RandomRange(thinkTimeRange.x, thinkTimeRange.y));
     }
@@ -143,14 +171,11 @@ public class EnemyAIScript : MonoBehaviour
     {
         Debug.Log("Enemy is Deciding");
 
-        stateTimer -= Time.deltaTime;
-        if (stateTimer > 0f) return;
-
         //random kiezen (impuls)
         if (RandomValue() < randomChoiceChance)
         {
             bool shootPlayer = RandomValue() < 0.5f;
-            ChangeState(shootPlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, RandomRange(3.0f, 4.0f));
+            ChangeState(shootPlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, 2.0f);
             return;
         }
 
@@ -202,15 +227,21 @@ public class EnemyAIScript : MonoBehaviour
             choosePlayer = RandomValue() < bias;
         }
 
-        ChangeState(choosePlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, 1.0f);
+        ChangeState(choosePlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, 2.0f);
+    }
+
+    private void DecideAnimOver()
+    {
+        //check of decide animatie voorbij is
+        CheckDecideAnim = true;
     }
 
     private void ShootSelf()
     {
-        Debug.Log("Enemy SHoots Self");
+        if (!CheckDecideAnim) return;
 
-        stateTimer -= Time.deltaTime;
-        if (stateTimer > 0f) return;
+        CheckDecideAnim = true;
+        Debug.Log("Enemy SHoots Self");
 
         if (animator) animator.SetTrigger("Decide_Self");
 
@@ -219,20 +250,20 @@ public class EnemyAIScript : MonoBehaviour
 
         if (result.bulletFired)
         {
-            ChangeState(EnemyState.Death, 3.0f);
+            ChangeState(EnemyState.Death, 0.1f);
         }
         else
         {
-            ChangeState(EnemyState.GlockGun, 4.0f);
+            ChangeState(EnemyState.GlockGun, 0.1f);
         }
     }
 
     private void ShootPlayer()
     {
-        Debug.Log("Enemy SHoots Player");
+        if (!CheckDecideAnim) return;
 
-        stateTimer -= Time.deltaTime;
-        if (stateTimer > 0f) return;
+        CheckDecideAnim = true;
+        Debug.Log("Enemy SHoots Player");
 
         if (animator) animator.SetTrigger("Decide_Player");
 
@@ -240,67 +271,50 @@ public class EnemyAIScript : MonoBehaviour
 
         //Logica Speler dood
 
-        ChangeState(EnemyState.ReturningGunPlayer, 4.0f);
+        ChangeState(EnemyState.ReturningGunPlayer, 0.8f);
     }
 
     private void Death()
     {
-        stateTimer -= Time.deltaTime;
-        if (stateTimer > 0f) return;
-
         if (animator) animator.SetTrigger("Self_Shoot");
         //stop AI
     }
 
     private void GlockGun()
     {
-        stateTimer -= Time.deltaTime;
-        if (stateTimer > 0f) return;
-
         if (animator) animator.SetTrigger("Self_Glock");
-
-        ChangeState(EnemyState.ReturningGun, 4.0f);
-    }
-
-    private void ReturningGun()
-    {
-        stateTimer -= Time.deltaTime;
-        if (stateTimer > 0f) return;
-
         if (animator) animator.SetTrigger("Glock_Return");
 
-        ResetTriggers();
-        gun.Gunstate = GunMechanism.GunState.NoSpin;
-        pickupGun.gunPickedUp = PickupGun.GunPickedUp.Notpickedup;
-
-        stateTimer -= Time.deltaTime;
-        if (stateTimer <= 0f)
-        {
-            //einde beurt, terug naar idle (nieuwe ronde)
-            ChangeState(EnemyState.Idle, RandomRange(2.0f, 3.0f));
-        }
+        //Enemy is nogmaals
+        ChangeState(EnemyState.PickupGun, 1.0f);
     }
+
+    //private void ReturningGun()
+    //{
+    //    if (animator) animator.SetTrigger("Glock_Return");
+
+    //    //Speler zijn beurt
+    //    gun.Gunstate = GunMechanism.GunState.PlayerTurn;
+    //    pickupGun.ReturnGunEnemy();
+
+    //    //einde beurt, terug naar idle (nieuwe ronde)
+    //    ChangeState(EnemyState.Idle, RandomRange(2.0f, 3.0f));
+    //}
 
     private void ReturningGunPlayer()
     {
-        stateTimer -= Time.deltaTime;
-        if (stateTimer > 0f) return;
-
         if (animator) animator.SetTrigger("Player_Return");
 
-        ResetTriggers();
-        gun.Gunstate = GunMechanism.GunState.NoSpin;
-        pickupGun.gunPickedUp = PickupGun.GunPickedUp.Notpickedup;
+        //Speler zijn beurt
+        gun.Gunstate = GunMechanism.GunState.PlayerTurn;
+        pickupGun.ReturnGun();
 
-        stateTimer -= Time.deltaTime;
-        if (stateTimer <= 0f)
-        {
-            //einde beurt, terug naar idle (nieuwe ronde)
-            ChangeState(EnemyState.Idle, RandomRange(2.0f, 3.0f));
-        }
+        //einde beurt, terug naar idle (nieuwe ronde)
+        ChangeState(EnemyState.Idle, RandomRange(2.0f, 3.0f));
     }
 
-    void ResetTriggers()
+    //Wordt met events aangeroepen in de Animator!
+    private void ResetTriggers()
     {
         //Reset alle Animator Triggers
         foreach (AnimatorControllerParameter parameter in animator.parameters)
@@ -340,4 +354,5 @@ public class EnemyAIScript : MonoBehaviour
     private float RandomValue() => (float)rng.NextDouble();
     private float RandomRange(float a, float b) => a + (float)rng.NextDouble() * (b - a);
 }
+
 

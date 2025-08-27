@@ -16,6 +16,8 @@ public class GunMechanism : MonoBehaviour
     [Tooltip("De bullet prefabs, !!!8 maximaal!!!")]
     public GameObject[] bulletVisuals;
 
+    [SerializeField] private Animator EnemyAnimator;
+
     [Tooltip("Images die aangeven waar de bullets zitten !!!Alleen Debug!!!")]
     public Image[] DebugBulletChecker;
 
@@ -98,11 +100,44 @@ public class GunMechanism : MonoBehaviour
             LoadChambers();
         }
 
-        // speler debug schot
-        if (Input.GetKeyDown(KeyCode.F3) && pickupGun != null && pickupGun.gunPickedUp == PickupGun.GunPickedUp.Player && pickupGun.gunShot == PickupGun.GunShot.NotShot)
+        //Speler kan schieten
+        if (pickupGun != null && pickupGun.gunPickedUp == PickupGun.GunPickedUp.Player && pickupGun.gunShot == PickupGun.GunShot.NotShot)
         {
-            Fire();
-            pickupGun.gunShot = PickupGun.GunShot.Shot;
+            if (Input.GetKeyDown(KeyCode.F3)) // Schiet op enemy
+            {
+                pickupGun.gunShot = PickupGun.GunShot.Shot;
+
+                GunMechanism.ShotInfo info = Fire();
+
+                if (info.bulletFired)
+                {
+                    EnemyAnimator.SetTrigger("Idle_Death");
+                    GameManagerDEMO.Instance.GameOver = true;
+                }
+                else
+                {
+                    pickupGun.ReturnGun();
+                    Gunstate = GunState.Enemyturn;
+                    pickupGun.gunShot = PickupGun.GunShot.NotShot;
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.F4)) // Schiet op zichzelf
+            {
+                pickupGun.gunShot = PickupGun.GunShot.Shot;
+
+                GunMechanism.ShotInfo info = Fire();
+
+                if (info.bulletFired)
+                {
+                    GameManagerDEMO.Instance.GameOver = true;
+                }
+                else
+                {
+                    Gunstate = GunState.PlayerTurn;
+                    pickupGun.gunShot = PickupGun.GunShot.NotShot;
+                }
+            }
         }
 
         switch (Gunstate)

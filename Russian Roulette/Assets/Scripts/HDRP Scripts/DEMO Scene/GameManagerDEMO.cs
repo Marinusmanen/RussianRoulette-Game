@@ -11,8 +11,14 @@ public class GameManagerDEMO : MonoBehaviour
     public Canvas DEBUGMenu;
     public Canvas GunInfo;
 
+    public Canvas WinScreen;
+    public Canvas Deathscreen;
+
     public TMP_Text F1Info;
     public TMP_Text F3Info;
+    public TMP_Text F4Info;
+
+    public bool GameOver = false;
 
     private void Awake()
     {
@@ -28,10 +34,15 @@ public class GameManagerDEMO : MonoBehaviour
 
         F1Info.enabled = true;
         F3Info.enabled = false;
+        F4Info.enabled = false;
+
+        GameOver = false;
     }
 
     void Update()
     {
+        if (GameOver) return;
+
         if (Input.GetKeyDown(KeyCode.F1) && pickupGun.gunPickedUp == PickupGun.GunPickedUp.Notpickedup)
         {
             GunMechanism.Instance.Gunstate = GunMechanism.GunState.Deciding;
@@ -53,10 +64,12 @@ public class GameManagerDEMO : MonoBehaviour
         if (pickupGun.gunPickedUp == PickupGun.GunPickedUp.Player && pickupGun.gunShot == PickupGun.GunShot.NotShot)
         {
             F3Info.enabled = true;
+            F4Info.enabled = true;
         }
         else
         {
             F3Info.enabled = false;
+            F4Info.enabled = false;
         }
 
 
@@ -84,5 +97,13 @@ public class GameManagerDEMO : MonoBehaviour
     public void ToggleGunInfo()
     {
         GunInfo.enabled = !GunInfo.enabled;
+    }
+
+    public void PlayerDead()
+    {
+        GameOver = true;
+
+        DEBUGMenu.enabled = false;
+        GunInfo.enabled = false;
     }
 }
