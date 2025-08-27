@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 345256616595424008}
   - component: {fileID: 2235161169835519975}
   m_Layer: 0
-  m_Name: LightFrame
+  m_Name: LightFrameCOL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
