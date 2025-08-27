@@ -112,7 +112,7 @@ public class GunMechanism : MonoBehaviour
                 if (info.bulletFired)
                 {
                     EnemyAnimator.SetTrigger("Idle_Death");
-                    GameManagerDEMO.Instance.GameOver = true;
+                    GameManagerDEMO.Instance.GameOverEnemy();
                 }
                 else
                 {
@@ -130,7 +130,7 @@ public class GunMechanism : MonoBehaviour
 
                 if (info.bulletFired)
                 {
-                    GameManagerDEMO.Instance.GameOver = true;
+                    GameManagerDEMO.Instance.GameOverPlayer();
                 }
                 else
                 {

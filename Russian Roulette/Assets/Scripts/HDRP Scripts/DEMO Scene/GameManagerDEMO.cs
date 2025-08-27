@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameManagerDEMO : MonoBehaviour
@@ -35,6 +36,12 @@ public class GameManagerDEMO : MonoBehaviour
         F1Info.enabled = true;
         F3Info.enabled = false;
         F4Info.enabled = false;
+
+        WinScreen.gameObject.SetActive(true);
+        Deathscreen.gameObject.SetActive(true);
+
+        WinScreen.enabled = false;
+        Deathscreen.enabled = false;
 
         GameOver = false;
     }
@@ -99,11 +106,28 @@ public class GameManagerDEMO : MonoBehaviour
         GunInfo.enabled = !GunInfo.enabled;
     }
 
-    public void PlayerDead()
+    public void GameOverPlayer()
     {
         GameOver = true;
 
         DEBUGMenu.enabled = false;
         GunInfo.enabled = false;
+
+        Deathscreen.enabled = true;
+    }
+
+    public void GameOverEnemy()
+    {
+        GameOver = true;
+
+        DEBUGMenu.enabled = false;
+        GunInfo.enabled = false;
+
+        WinScreen.enabled = true;
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene("DEMO DEV");
     }
 }

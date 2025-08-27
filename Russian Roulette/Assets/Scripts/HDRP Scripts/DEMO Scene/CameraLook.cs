@@ -28,7 +28,7 @@ public class CameraLook : MonoBehaviour
         //calculate current rotation
         Vector3 euler = transform.localEulerAngles;
 
-        if(euler.x >= 180)
+        if (euler.x >= 180)
         {
             euler.x -= 360;
         }
@@ -53,8 +53,8 @@ public class CameraLook : MonoBehaviour
             Input.GetAxis("Mouse Y")
 
             );
-        
-        if((Mathf.Approximately(0, input.x) && Mathf.Approximately(0, input.y)) == false || inputLagTimer >= inputLagPeriod)
+
+        if ((Mathf.Approximately(0, input.x) && Mathf.Approximately(0, input.y)) == false || inputLagTimer >= inputLagPeriod)
         {
             lastInputevent = input;
             inputLagTimer = 0;
@@ -65,6 +65,10 @@ public class CameraLook : MonoBehaviour
 
     private void Update()
     {
+        MakeCursorVisible();
+
+        if (GameManagerDEMO.Instance.GameOver) return;
+
         // Cursor locken bij klik
         if (Input.GetMouseButtonDown(0))
         {
@@ -95,4 +99,11 @@ public class CameraLook : MonoBehaviour
         }
     }
 
+    public void MakeCursorVisible()
+    {
+        if(GameManagerDEMO.Instance.GameOver)
+        {
+            Cursor.visible = true;
+        }
+    }
 }

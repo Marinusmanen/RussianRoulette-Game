@@ -269,15 +269,21 @@ public class EnemyAIScript : MonoBehaviour
 
         var result = gun != null ? gun.Fire() : default;
 
-        //Logica Speler dood
-
-        ChangeState(EnemyState.ReturningGunPlayer, 0.8f);
+        if (result.bulletFired)
+        {
+            GameManagerDEMO.Instance.GameOverPlayer();
+        }
+        else
+        {
+            ChangeState(EnemyState.ReturningGunPlayer, 0.8f);
+        }
     }
 
     private void Death()
     {
         if (animator) animator.SetTrigger("Self_Shoot");
         //stop AI
+        GameManagerDEMO.Instance.GameOverEnemy();
     }
 
     private void GlockGun()
