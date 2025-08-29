@@ -5,7 +5,7 @@ using UnityEngine;
 // Volledig aanpasbaar!!
 public class EnemyAIScript : MonoBehaviour
 {
-    private enum EnemyState { Idle, PickupGun, Deciding, ShootSelf, ShootPlayer, Death, GlockGun, ReturningGun, ReturningGunPlayer }
+    private enum EnemyState { Idle, PickupGun, Deciding, ShootSelf, ShootPlayer, Death, GlockGun, ReturningGun }
     [SerializeField] private EnemyState enemyState;
 
     [Header("References")]
@@ -115,11 +115,7 @@ public class EnemyAIScript : MonoBehaviour
                 break;
             case EnemyState.ReturningGun:
                 Debug.Log("Nu is Returningun");
-                //ReturningGun();
-                break;
-            case EnemyState.ReturningGunPlayer:
-                Debug.Log("Nu is ReturningunPlayer");
-                ReturningGunPlayer();
+                ReturningGun();
                 break;
         }
 
@@ -238,14 +234,18 @@ public class EnemyAIScript : MonoBehaviour
 
     private void ShootSelf()
     {
+        //Animatie (Richt op zichzelf)
         if (!CheckDecideAnim) return;
 
         CheckDecideAnim = true;
         Debug.Log("Enemy SHoots Self");
 
         if (animator) animator.SetTrigger("Decide_Self");
+    }
 
-        //Schiet op zichself
+    private void ShootSelfResult()
+    {
+        //Resultaat Schiet op zichself (Wordt aangeroepen in animatie event)
         var result = gun != null ? gun.Fire() : default;
 
         if (result.bulletFired)
@@ -260,22 +260,27 @@ public class EnemyAIScript : MonoBehaviour
 
     private void ShootPlayer()
     {
+        //Animatie (Richt op speler)
         if (!CheckDecideAnim) return;
 
         CheckDecideAnim = true;
         Debug.Log("Enemy SHoots Player");
 
         if (animator) animator.SetTrigger("Decide_Player");
+    }
 
+    private void ShootPlayerResult()
+    {
+        //Resultaat op speler schieten (Wordt aangeroepen in animatie event)
         var result = gun != null ? gun.Fire() : default;
 
         if (result.bulletFired)
         {
-            GameManagerDEMO.Instance.GameOverPlayer();
+            GameManagerDEMO.Instance.GameOverScreen(GameManagerDEMO.Instance.Deathscreen);
         }
         else
         {
-            ChangeState(EnemyState.ReturningGunPlayer, 0.8f);
+            ChangeState(EnemyState.ReturningGun, 1.5f);
         }
     }
 
@@ -283,7 +288,7 @@ public class EnemyAIScript : MonoBehaviour
     {
         if (animator) animator.SetTrigger("Self_Shoot");
         //stop AI
-        GameManagerDEMO.Instance.GameOverEnemy();
+        GameManagerDEMO.Instance.GameOverScreen(GameManagerDEMO.Instance.WinScreen);
     }
 
     private void GlockGun()
@@ -295,19 +300,7 @@ public class EnemyAIScript : MonoBehaviour
         ChangeState(EnemyState.PickupGun, 1.0f);
     }
 
-    //private void ReturningGun()
-    //{
-    //    if (animator) animator.SetTrigger("Glock_Return");
-
-    //    //Speler zijn beurt
-    //    gun.Gunstate = GunMechanism.GunState.PlayerTurn;
-    //    pickupGun.ReturnGunEnemy();
-
-    //    //einde beurt, terug naar idle (nieuwe ronde)
-    //    ChangeState(EnemyState.Idle, RandomRange(2.0f, 3.0f));
-    //}
-
-    private void ReturningGunPlayer()
+    private void ReturningGun()
     {
         if (animator) animator.SetTrigger("Player_Return");
 

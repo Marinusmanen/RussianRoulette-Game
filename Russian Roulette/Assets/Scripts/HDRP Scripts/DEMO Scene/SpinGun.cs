@@ -37,6 +37,26 @@ public class SpinGun : MonoBehaviour
         }
     }
 
+    //Singleton Herstel Restart Game
+    public void ResetSpinGun()
+    {
+        //stop alles
+        isRotating = false;
+        hasStarted = false;
+        timer = 0f;
+
+        //reset Rigidbody positie en rotatie
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            transform.rotation = Quaternion.Euler(0, 0, -90); // Default rotatie
+            transform.position = GunInHand != null ? GunInHand.position : Vector3.zero;
+        }
+
+        InHand = false;
+    }
+
 
     public void StartRotate()
     {
@@ -137,39 +157,3 @@ public class SpinGun : MonoBehaviour
         isRotating = false;
     }
 }
-
-    //public void GunPickUp()
-    //{
-    //    if (rb == null)
-    //        rb = GetComponent<Rigidbody>();
-
-    //    if (GunInHand == null)
-    //    {
-    //        Debug.LogError("GunInHand is niet toegewezen!");
-    //        return;
-    //    }
-
-    //    // Animator uitschakelen zodat die geen controle meer heeft over de transform
-    //    Animator animator = GetComponent<Animator>();
-    //    if (animator != null)
-    //    {
-    //        animator.enabled = false;
-    //        Debug.Log("Animator uitgeschakeld op: " + gameObject.name);
-    //    }
-
-    //    rb.linearVelocity = Vector3.zero;
-    //    rb.angularVelocity = Vector3.zero;
-    //    rb.isKinematic = true;
-
-    //    transform.parent = null;
-    //    transform.SetPositionAndRotation(GunInHand.position, GunInHand.rotation);
-    //    transform.SetParent(GunInHand);
-
-    //    InHand = true;
-
-    //    Debug.Log("Gameobject opgepakt en juist geplaatst.");
-
-    //}
-
-
-

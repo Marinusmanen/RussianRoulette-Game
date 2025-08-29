@@ -82,6 +82,21 @@ public class GunMechanism : MonoBehaviour
         }
     }
 
+    //Singleton Herstel Restart Game
+    public void ResetGun()
+    {
+        //herstel bullets
+        LoadChambers();
+
+        //reset chamber index
+        currentChamberIndex = 0;
+        UpdateChamberIndicator();
+
+        //reset state
+        Gunstate = GunState.NoSpin;
+    }
+
+
     void Start()
     {
         LoadChambers();
@@ -112,7 +127,7 @@ public class GunMechanism : MonoBehaviour
                 if (info.bulletFired)
                 {
                     EnemyAnimator.SetTrigger("Idle_Death");
-                    GameManagerDEMO.Instance.GameOverEnemy();
+                    GameManagerDEMO.Instance.GameOverScreen(GameManagerDEMO.Instance.WinScreen);
                 }
                 else
                 {
@@ -130,7 +145,7 @@ public class GunMechanism : MonoBehaviour
 
                 if (info.bulletFired)
                 {
-                    GameManagerDEMO.Instance.GameOverPlayer();
+                    GameManagerDEMO.Instance.GameOverScreen(GameManagerDEMO.Instance.Deathscreen);
                 }
                 else
                 {

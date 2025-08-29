@@ -65,25 +65,31 @@ public class CameraLook : MonoBehaviour
 
     private void Update()
     {
-        MakeCursorVisible();
+        //Reset na GameOver
+        if (GameManagerDEMO.Instance.GameOver)
+        {
+            //Reset cursor naar normale staat
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
 
-        if (GameManagerDEMO.Instance.GameOver) return;
+            return; //camera niet meer besturen
+        }
 
-        // Cursor locken bij klik
+        //Cursor locken bij klik
         if (Input.GetMouseButtonDown(0))
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
 
-        // Cursor unlocken met Escape
+        //Cursor unlocken met Escape
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        // Alleen camera bewegen als cursor gelockt is
+        //Alleen camera bewegen als cursor gelockt is
         if (Cursor.lockState == CursorLockMode.Locked)
         {
             Vector2 wantedVelocity = GetInput() * sensitivity;
@@ -93,17 +99,9 @@ public class CameraLook : MonoBehaviour
 
             rotation += velocity * Time.deltaTime;
             rotation.y = ClampVerticalAngle(rotation.y);
-            rotation.x = Mathf.Repeat(rotation.x, 360f); // voorkom drift
+            rotation.x = Mathf.Repeat(rotation.x, 360f);
 
             transform.localEulerAngles = new Vector3(rotation.y, rotation.x, 0);
-        }
-    }
-
-    public void MakeCursorVisible()
-    {
-        if(GameManagerDEMO.Instance.GameOver)
-        {
-            Cursor.visible = true;
         }
     }
 }
