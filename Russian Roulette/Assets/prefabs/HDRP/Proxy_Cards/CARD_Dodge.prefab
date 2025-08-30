@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.5550001
+      value: -3.88
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.155
+      value: 1.3460001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.919
+      value: -0.8000001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -60,12 +60,70 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -10.034
       objectReference: {fileID: 0}
+    - target: {fileID: -8391222552659086748, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
+      propertyPath: m_TagString
+      value: Interactable
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
       propertyPath: m_Name
       value: CARD_Dodge
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2465246801077109345}
+    - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2319130300424326921}
   m_SourcePrefab: {fileID: 100100000, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
+--- !u!1 &5496942269825108702 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
+  m_PrefabInstance: {fileID: 5171658849941420218}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &2465246801077109345
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5496942269825108702}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5495902117074765545, guid: 7b21cba3ded2c904e854dc0e351cb42b, type: 3}
+--- !u!114 &2319130300424326921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5496942269825108702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecf03fa9f0191964b954d1aa5cae6e34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  message: 
+  InteractText: {fileID: 0}
+  onInteraction:
+    m_PersistentCalls:
+      m_Calls: []

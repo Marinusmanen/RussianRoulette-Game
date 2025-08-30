@@ -60,12 +60,70 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -10.034
       objectReference: {fileID: 0}
+    - target: {fileID: -8391222552659086748, guid: 507a626d93cbef04d880373ad91e916b, type: 3}
+      propertyPath: m_TagString
+      value: Interactable
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 507a626d93cbef04d880373ad91e916b, type: 3}
       propertyPath: m_Name
       value: CARD_DirectLook
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 507a626d93cbef04d880373ad91e916b, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 507a626d93cbef04d880373ad91e916b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 87893105785387567}
+    - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 507a626d93cbef04d880373ad91e916b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8604341035452038972}
   m_SourcePrefab: {fileID: 100100000, guid: 507a626d93cbef04d880373ad91e916b, type: 3}
+--- !u!1 &5886312203415137455 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: 507a626d93cbef04d880373ad91e916b, type: 3}
+  m_PrefabInstance: {fileID: 6502074500679016139}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &87893105785387567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5886312203415137455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecf03fa9f0191964b954d1aa5cae6e34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  message: 
+  InteractText: {fileID: 0}
+  onInteraction:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!64 &8604341035452038972
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5886312203415137455}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5495902117074765545, guid: 507a626d93cbef04d880373ad91e916b, type: 3}

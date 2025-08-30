@@ -8,6 +8,12 @@ public class PlayerInteraction : MonoBehaviour
     public float playerReach = 3f;
     Interactable currentInteractable;
     [SerializeField] private PickupGun pickupGun;
+    [SerializeField] private CardsDispence Cardsdispence;
+
+    private void Start()
+    {
+        Cardsdispence.CardInfoDisplay(""); //info leegmakn
+    }
 
     void Update()
     {
@@ -33,7 +39,7 @@ public class PlayerInteraction : MonoBehaviour
         //if colliders are in reach
         if (Physics.Raycast(ray, out hit, playerReach))
         {
-            if (hit.collider.CompareTag("Interactable") || hit.collider.CompareTag("Gun"))
+            if (hit.collider.CompareTag("Interactable") || hit.collider.CompareTag("Gun") || hit.collider.CompareTag("Card"))
             {
                 Interactable newInteractable = hit.collider.GetComponent<Interactable>();
 
@@ -67,6 +73,12 @@ public class PlayerInteraction : MonoBehaviour
     {
         currentInteractable = newInteractable;
         currentInteractable.EnableOutline();
+
+        //Als het een kaart is, laat info zien
+        if (currentInteractable.CompareTag("Card"))
+        {
+            Cardsdispence.CardInfoDisplay(currentInteractable.message);
+        }
     }
 
     void DisablecurrentInteractable()
@@ -74,6 +86,12 @@ public class PlayerInteraction : MonoBehaviour
         if(currentInteractable)
         {
             currentInteractable.DisableOutline();
+
+            if (currentInteractable.CompareTag("Card"))
+            {
+                Cardsdispence.CardInfoDisplay(""); //info leegmakn
+            }
+
             currentInteractable = null;
         }
     }

@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 79d025920d735294b94ff5f044815443, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.5550001
+      value: -3.88
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 79d025920d735294b94ff5f044815443, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.155
+      value: 1.3460001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 79d025920d735294b94ff5f044815443, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.919
+      value: -0.8000001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 79d025920d735294b94ff5f044815443, type: 3}
       propertyPath: m_LocalRotation.w
@@ -63,6 +63,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 79d025920d735294b94ff5f044815443, type: 3}
       propertyPath: m_Name
       value: CARD_Reload
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 79d025920d735294b94ff5f044815443, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

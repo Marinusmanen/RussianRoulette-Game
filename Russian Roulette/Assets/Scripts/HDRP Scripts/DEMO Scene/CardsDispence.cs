@@ -1,24 +1,25 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class CardsDispence : MonoBehaviour
 {
-    ////player lives
-    //public int playerlives = 3;
-    //public int enemylives = 3;
-    //[SerializeField] TMP_Text PlayerLives;
-    //[SerializeField] TMP_Text EnemyLives;
-
     //cards
     public GameObject[] powerUpCards;
     public int numberOfCardsToSpawn = 3;
     public Transform cardSpawnPointPlayer;
     public Transform cardSpawnPointEnemy;
-    //[SerializeField] private float slideDistance = 5f;
     [SerializeField] private float StartPosition = 0f;
+
+    //Cards state
+    public enum CardsState { CardBeingUsed, CardIdle, CardNotUsable }
+    public CardsState CardsUseState;
 
     //placed card lijst
     private List<GameObject> spawnedCards = new List<GameObject>();
+
+    //CardsInfo
+    public TMP_Text InfoText;
 
     public void Start()
     {
@@ -34,6 +35,7 @@ public class CardsDispence : MonoBehaviour
         }
     }
 
+    //SpawnCards logics
     void SpawnRandomPowerUpCards()
     {
         if (powerUpCards.Length < 1 || cardSpawnPointPlayer == null) return;
@@ -44,7 +46,7 @@ public class CardsDispence : MonoBehaviour
         }
         spawnedCards.Clear();
 
-        //1st set of cards
+        //1st set of cards (Player)
         for (int i = 0; i < numberOfCardsToSpawn; i++)
         {
             float spacing = 0.10f;
@@ -54,17 +56,87 @@ public class CardsDispence : MonoBehaviour
             int randomIndex = Random.Range(0, powerUpCards.Length);
             GameObject card = Instantiate(powerUpCards[randomIndex], spawnPosition + offset, cardSpawnPointPlayer.transform.rotation);
             spawnedCards.Add(card);
-            //SlideCard(card, i, true, 3.5f);
         }
 
-        //2nd set of cards
+        //2nd set of cards (Enemy)
         for (int i = 0; i < numberOfCardsToSpawn; i++)
         {
             Vector3 spawnPosition = cardSpawnPointEnemy.position + new Vector3(StartPosition, 0f, i * 0f);
             int randomIndex = Random.Range(0, powerUpCards.Length);
             GameObject card = Instantiate(powerUpCards[randomIndex], spawnPosition, cardSpawnPointEnemy.transform.rotation);
+
+            //Interactable component weghalen voor enemy kaarten (zodat player er niet mee kan interecten)
+            Interactable interactable = card.GetComponentInChildren<Interactable>();
+            if (interactable != null)
+            {
+                interactable.enabled = false;
+            }
+
             spawnedCards.Add(card);
-            //SlideCard(card, i, false, 3.5f);
         }
+    }
+
+    //Card info Text display
+    public void CardInfoDisplay(string info)
+    {
+        InfoText.text = info;
+    }
+
+    //MainCards Logics
+
+    public void DefinitelyShot_Logic()
+    {
+
+        Debug.Log("DefinintelyShot Has been interected with");
+    }
+
+    public void DirectLook_Logic()
+    {
+        Debug.Log("DirectLook Has been interected with");
+    }
+
+    public void Dodge_Logic()
+    {
+        Debug.Log("Dodge Has been interected with");
+    }
+
+    public void ExtraCard_Logic()
+    {
+        Debug.Log("ExtraCard Has been interected with");
+    }
+
+    public void ExtraLife_Logic()
+    {
+        Debug.Log("ExtraLife Has been interected with");
+    }
+
+    public void Hint_Logic()
+    {
+        Debug.Log("Hint Has been interected with");
+    }
+
+    public void MissFire_Logic()
+    {
+        Debug.Log("MissFire Has been interected with");
+    }
+
+    public void Reload_Logic()
+    {
+        Debug.Log("Reload Has been interected with");
+    }
+
+    public void Remove_Logic()
+    {
+        Debug.Log("Remove Has been interected with");
+    }
+
+    public void Skip_Logic()
+    {
+        Debug.Log("Skip Has been interected with");
+    }
+
+    public void SpinTheMagazine_Logic()
+    {
+        Debug.Log("SpinTheMagazine Has been interected with");
     }
 }

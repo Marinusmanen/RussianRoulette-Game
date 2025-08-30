@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Interactable
   - Gun
+  - Card
   layers:
   - Default
   - TransparentFX

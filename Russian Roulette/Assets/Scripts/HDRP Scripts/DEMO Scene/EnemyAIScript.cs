@@ -86,35 +86,27 @@ public class EnemyAIScript : MonoBehaviour
         {
             case EnemyState.Idle:
                 Idle();
-                Debug.Log("Nu is Idle");
                 break;
             case EnemyState.PickupGun:
                 //VERANDER NAAR DEZE STATE ALS ENEMY AAN DE BEURT IS (START)
-                Debug.Log("Nu is Pickup");
                 PickUpGun();
                 break;
             case EnemyState.Deciding:
-                Debug.Log("Nu is Deciding");
                 Deciding();
                 break;
             case EnemyState.ShootSelf:
-                Debug.Log("Nu is Shootself");
                 ShootSelf();
                 break;
             case EnemyState.ShootPlayer:
-                Debug.Log("Nu is Shootplayer");
                 ShootPlayer();
                 break;
             case EnemyState.Death:
-                Debug.Log("Nu is Death");
                 Death();
                 break;
             case EnemyState.GlockGun:
-                Debug.Log("Nu is GlockGun");
                 GlockGun();
                 break;
             case EnemyState.ReturningGun:
-                Debug.Log("Nu is Returningun");
                 ReturningGun();
                 break;
         }
