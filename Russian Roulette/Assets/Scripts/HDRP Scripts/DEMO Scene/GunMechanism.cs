@@ -54,7 +54,7 @@ public class GunMechanism : MonoBehaviour
     private int currentChamberIndex = 0;
     private PickupGun pickupGun;
 
-    //Y-posities per chamber (0 t/m 7)
+    //Y-posities per chamber (0 t/m 7) (DEBUG UI)
     private readonly float[] chamberYPositions = new float[]
     {
         123.2f,   // chamber 0
@@ -267,6 +267,22 @@ public class GunMechanism : MonoBehaviour
         chamberIndices.RemoveAt(randomIndex);
         return chosenChamber;
     }
+
+    //Voor als nodig, Een bullet toevoegen aan de huidige kamer.
+    public void AddBulletToChamber(int chamberIndex)
+    {
+        if (!loadedChamberIndices.Contains(chamberIndex))
+        {
+            loadedChamberIndices.Add(chamberIndex);
+
+            if (chamberIndex < bulletVisuals.Length)
+                bulletVisuals[chamberIndex].SetActive(true);
+
+            if (chamberIndex < DebugBulletChecker.Length)
+                DebugBulletChecker[chamberIndex].enabled = true;
+        }
+    }
+
 }
 
 

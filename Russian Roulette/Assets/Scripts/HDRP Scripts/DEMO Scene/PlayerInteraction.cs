@@ -25,7 +25,7 @@ public class PlayerInteraction : MonoBehaviour
             {
                 pickupGun.gunPickedUp = PickupGun.GunPickedUp.Player;
             }
-            else if (currentInteractable.CompareTag("Interactable"))
+            else if (currentInteractable.CompareTag("Interactable") || currentInteractable.CompareTag("Card"))
             {
                 currentInteractable.Interact();
             }

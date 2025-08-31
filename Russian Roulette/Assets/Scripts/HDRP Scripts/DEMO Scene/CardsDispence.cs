@@ -86,8 +86,21 @@ public class CardsDispence : MonoBehaviour
 
     public void DefinitelyShot_Logic()
     {
+        //Voegd een bullet toe aan de huidige kamer
+        Debug.Log("DefinitelyShot has been interacted with");
 
-        Debug.Log("DefinintelyShot Has been interected with");
+        GunMechanism gun = GunMechanism.Instance;
+        int chamber = gun.CurrentChamberIndex;
+
+        if (gun.BulletsRemaining > 0 && gun.BulletsInitiallyLoaded > 0)
+        {
+            gun.AddBulletToChamber(chamber);
+            Debug.Log($"Powerup ensured bullet in chamber {chamber}");
+        }
+        else
+        {
+            Debug.Log("No bullets were initially loaded, nothing to enforce.");
+        }
     }
 
     public void DirectLook_Logic()
