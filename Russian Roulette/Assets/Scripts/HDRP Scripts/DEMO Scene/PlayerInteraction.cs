@@ -78,6 +78,7 @@ public class PlayerInteraction : MonoBehaviour
         if (currentInteractable.CompareTag("Card"))
         {
             Cardsdispence.CardInfoDisplay(currentInteractable.message);
+            currentInteractable.SetCardSelected(true);
         }
     }
 
@@ -90,6 +91,7 @@ public class PlayerInteraction : MonoBehaviour
             if (currentInteractable.CompareTag("Card"))
             {
                 Cardsdispence.CardInfoDisplay(""); //info leegmakn
+                currentInteractable.SetCardSelected(false);
             }
 
             currentInteractable = null;
