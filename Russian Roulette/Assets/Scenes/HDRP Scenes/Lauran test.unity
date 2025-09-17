@@ -260,72 +260,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8598939131404325171, guid: 6fe90c74e86b79f489c23e33c93d4992, type: 3}
   m_PrefabInstance: {fileID: 308324676}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370571559
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 370571560}
-  - component: {fileID: 370571561}
-  m_Layer: 0
-  m_Name: Video Player
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &370571560
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370571559}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.009385851, w: 0.99995595}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 8.091076, y: 8.091076, z: 8.091076}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8932013564203982677}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -1.076}
---- !u!328 &370571561
-VideoPlayer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370571559}
-  m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 4aecf477eea136946a11079ef6f03703, type: 3}
-  m_TargetCameraAlpha: 1
-  m_TargetCamera3DLayout: 0
-  m_TargetCamera: {fileID: 0}
-  m_TargetTexture: {fileID: 8400000, guid: b8707fa9e7010fc4a956f4b6f4f8f3d3, type: 2}
-  m_TimeReference: 0
-  m_TargetMaterialRenderer: {fileID: 0}
-  m_TargetMaterialProperty: <noninit>
-  m_RenderMode: 2
-  m_AspectRatio: 0
-  m_DataSource: 0
-  m_TimeUpdateMode: 1
-  m_PlaybackSpeed: 1
-  m_AudioOutputMode: 2
-  m_TargetAudioSources: []
-  m_DirectAudioVolumes: []
-  m_Url: 
-  m_EnabledAudioTracks: 
-  m_DirectAudioMutes: 
-  m_ControlledAudioTrackCount: 0
-  m_PlayOnAwake: 1
-  m_SkipOnDrop: 1
-  m_Looping: 1
-  m_WaitForFirstFrame: 1
-  m_FrameReadyEventEnabled: 0
-  m_VideoShaders: []
 --- !u!1 &1027919202
 GameObject:
   m_ObjectHideFlags: 0
@@ -1500,16 +1434,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4921342691098145784, guid: 635fbedc3f25a2944b0ecb193d10c409, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e5f215771371c86438d149268c6c6734, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 1452763474176635116, guid: 635fbedc3f25a2944b0ecb193d10c409, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 370571560}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 635fbedc3f25a2944b0ecb193d10c409, type: 3}
 --- !u!4 &3730871408593422984 stripped
