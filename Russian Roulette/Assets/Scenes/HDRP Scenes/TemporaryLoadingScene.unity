@@ -144,7 +144,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 532785495}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 998351c424af8e849b059a5c2430a5e6, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: be1d122879060884d88f172da3e9ed60, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -156,7 +156,7 @@ VideoPlayer:
   m_AspectRatio: 2
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 0.66
+  m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
   m_TargetAudioSources: []
   m_DirectAudioVolumes: []
