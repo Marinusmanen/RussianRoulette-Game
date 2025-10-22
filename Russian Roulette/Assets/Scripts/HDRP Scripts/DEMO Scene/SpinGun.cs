@@ -14,6 +14,7 @@ public class SpinGun : MonoBehaviour
     private bool isRotating = false;
     public bool hasStarted = false;
     private float timer;
+    private Animator animator;
 
     public bool InHand;
 
@@ -35,6 +36,12 @@ public class SpinGun : MonoBehaviour
         {
             Destroy(gameObject); // Verwijder duplicaten
         }
+    }
+
+    private void Start()
+    {
+        animator = GetComponent<Animator>();
+        animator.enabled = false; //disable animator to prevent conflicts
     }
 
     //Singleton Herstel Restart Game
@@ -155,5 +162,11 @@ public class SpinGun : MonoBehaviour
         }
 
         isRotating = false;
+    }
+
+    //called in animation (Event)
+    public void DisableAnimator()
+    {
+        animator.enabled = false; //disable animator to prevent conflicts
     }
 }

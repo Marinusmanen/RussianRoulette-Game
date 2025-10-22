@@ -17,7 +17,14 @@ public class CameraLook : MonoBehaviour
     private Vector2 rotation; //current rotation, degrees
     private Vector2 lastInputevent; // last recieved non-zero input value
     private float inputLagTimer; // the time since the last recieved non-zero input
+    private Animator animator;
 
+    private void Start()
+    {
+        animator = GetComponent<Animator>();
+        animator.enabled = false; //disable animator to prevent conflicts
+
+    }
     private void OnEnable()
     {
         // Reset the state
@@ -103,5 +110,11 @@ public class CameraLook : MonoBehaviour
 
             transform.localEulerAngles = new Vector3(rotation.y, rotation.x, 0);
         }
+    }
+
+    //called in animation (Event)
+    public void DisableAnimator()
+    {
+        animator.enabled = false; //disable animator to prevent conflicts
     }
 }

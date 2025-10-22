@@ -1,8 +1,5 @@
 using DG.Tweening;
-using JetBrains.Annotations;
-using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class PickupGun : MonoBehaviour
 {
