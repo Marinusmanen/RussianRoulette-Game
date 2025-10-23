@@ -53,6 +53,7 @@ public class GunMechanism : MonoBehaviour
     private readonly List<int> loadedChamberIndices = new List<int>();
     private int currentChamberIndex = 0;
     private PickupGun pickupGun;
+    private RotateChamber6 rotateChamber6;
 
     //Y-posities per chamber (0 t/m 7) (DEBUG UI)
     private readonly float[] chamberYPositions = new float[]
@@ -104,6 +105,7 @@ public class GunMechanism : MonoBehaviour
         Gunstate = GunState.NoSpin;
 
         pickupGun = GetComponentInParent<PickupGun>();
+        rotateChamber6 = GetComponentInChildren<RotateChamber6>();
     }
 
     void Update()
@@ -216,6 +218,7 @@ public class GunMechanism : MonoBehaviour
 
         int before = currentChamberIndex;
         bool fired = false;
+        rotateChamber6.RotateChamber6Logic();
 
         Debug.Log("Firing chamber " + before);
 

@@ -89,7 +89,7 @@ public class EnemyAIScript : MonoBehaviour
                 break;
             case EnemyState.PickupGun:
                 //VERANDER NAAR DEZE STATE ALS ENEMY AAN DE BEURT IS (START)
-                PickUpGun();
+                //PickUpGun();
                 break;
             case EnemyState.Deciding:
                 Deciding();
