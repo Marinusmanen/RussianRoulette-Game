@@ -4,7 +4,7 @@ using DG.Tweening;
 public class RotateChamber6 : MonoBehaviour
 {
     [Tooltip("Degrees to rotate when interacting with chamber 6 (default = 60)")]
-    [SerializeField] private float rotationAngle = -60f;
+    [SerializeField] private float rotationAngle = 60f;
 
     [Tooltip("Duration of the rotation in seconds")]
     [SerializeField] private float duration = 0.5f;

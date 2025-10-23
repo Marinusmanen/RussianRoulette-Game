@@ -3100,11 +3100,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.8715
+      value: 3.87142
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.3223
+      value: -1.29925
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4295,11 +4295,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.85825
+      value: 3.8583
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.32226
+      value: -1.299
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4655,11 +4655,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.871
+      value: 3.87099
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.299
+      value: -1.32207
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7159,11 +7159,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.85823
+      value: 3.85807
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.29921
+      value: -1.32218
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0a8af21bb1ce8114c9f86da1b5cbb9b9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -9355,7 +9355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64510a6651b64004d8247e8319053668, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotateChamber6
-  rotationAngle: -60
+  rotationAngle: 60
   duration: 0.5
   ease: 6
 --- !u!1 &1987444537
