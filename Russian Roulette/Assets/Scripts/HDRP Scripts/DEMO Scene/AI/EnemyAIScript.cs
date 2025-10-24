@@ -98,7 +98,9 @@ public class EnemyAIScript : MonoBehaviour
                 Deciding();
                 break;
             case EnemyState.ShootSelf:
-                ShootSelf();
+                //ShootSelf();
+                //DEBUG
+                ShootPlayer();
                 break;
             case EnemyState.ShootPlayer:
                 ShootPlayer();

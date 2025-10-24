@@ -12,6 +12,8 @@ public class CameraLook : MonoBehaviour
     [SerializeField] private float maxVerticalAngleFromHorizon;
     [Tooltip("The period to wait until resetting the input value. Set this as low as possible, Without encountering suttering")]
     [SerializeField] private float inputLagPeriod;
+    [Tooltip("Dodge card script")]
+    [SerializeField] private Dodge dodge;
 
     private Vector2 velocity; //current rotation velocity
     private Vector2 rotation; //current rotation, degrees
@@ -73,7 +75,7 @@ public class CameraLook : MonoBehaviour
     private void Update()
     {
         //Reset na GameOver
-        if (GameManagerDEMO.Instance.GameOver)
+        if (GameManagerDEMO.Instance.GameOver || dodge.showCursor)
         {
             //Reset cursor naar normale staat
             Cursor.lockState = CursorLockMode.None;
