@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class LineTimer : MonoBehaviour
@@ -21,14 +22,15 @@ public class LineTimer : MonoBehaviour
     [Tooltip("Color at the end of the timer")]
     [SerializeField] private Color endColor = Color.red;
 
+    public UnityEvent OnTimerEnd;
+
     private void Start()
     {
         rectTransform = GetComponent<RectTransform>();
         image = GetComponent<Image>();
-
-        StartTimer();
     }
 
+    //Timer itself (Do not touch)
     private void Update()
     {
         if (isRunning && rectTransform != null)
@@ -50,12 +52,14 @@ public class LineTimer : MonoBehaviour
             if (timer >= duration)
             {
                 isRunning = false;
-                Debug.Log("Line Timer completed.");
-                StartTimer();
+
+                //Invoke any events or actions here when the timer ends
+                OnTimerEnd.Invoke();
             }
         }
     }
 
+    // Start the timer (Call to start first!)
     public void StartTimer()
     {
         timer = 0f;
@@ -68,15 +72,16 @@ public class LineTimer : MonoBehaviour
         {
             image.color = startColor;
         }
-        Debug.Log("Line Timer started.");
     }
 
+    // Stop the timer
     public void StopTimer()
     {
         isRunning = false;
-        Debug.Log("Line Timer stopped.");
+        timer = 0f;
     }
 
+    // Get the elapsed time
     public float GetElapsedTime()
     {
         return timer;

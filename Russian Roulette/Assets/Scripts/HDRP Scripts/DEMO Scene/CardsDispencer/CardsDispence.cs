@@ -8,6 +8,7 @@ public class CardsDispence : MonoBehaviour
     //cards
     public GameObject[] powerUpCards;
     public int numberOfCardsToSpawn = 3;
+    public int CardsSpawnedTotal;
     public Transform cardSpawnPointPlayer;
     public Transform cardSpawnPointEnemy;
     [SerializeField] private float StartPosition = 0f;
@@ -17,7 +18,7 @@ public class CardsDispence : MonoBehaviour
     public CardsState CardsUseState;
 
     //placed card lijst
-    private List<GameObject> spawnedCards = new List<GameObject>();
+    public List<GameObject> spawnedCards = new List<GameObject>();
 
     //CardsInfo
     public TMP_Text InfoText;
@@ -57,6 +58,7 @@ public class CardsDispence : MonoBehaviour
             int randomIndex = Random.Range(0, powerUpCards.Length);
             GameObject card = Instantiate(powerUpCards[randomIndex], spawnPosition + offset, cardSpawnPointPlayer.transform.rotation);
             spawnedCards.Add(card);
+            CardsSpawnedTotal++;
         }
 
         //2nd set of cards (Enemy)
@@ -74,6 +76,7 @@ public class CardsDispence : MonoBehaviour
             }
 
             spawnedCards.Add(card);
+            CardsSpawnedTotal++;
         }
     }
 

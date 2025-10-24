@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // Menselijke AI
@@ -12,6 +13,8 @@ public class EnemyAIScript : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private GunMechanism gun;
     [SerializeField] private PickupGun pickupGun;
+    [SerializeField] private CardsDispence cardsDispence;
+    [SerializeField] private Dodge DodgeScript;
 
     [Header("Tempo & Feel")]
     [SerializeField] private Vector2 thinkTimeRange = new Vector2(3.0f, 4.0f);
@@ -89,7 +92,7 @@ public class EnemyAIScript : MonoBehaviour
                 break;
             case EnemyState.PickupGun:
                 //VERANDER NAAR DEZE STATE ALS ENEMY AAN DE BEURT IS (START)
-                //PickUpGun();
+                PickUpGun();
                 break;
             case EnemyState.Deciding:
                 Deciding();
@@ -261,8 +264,50 @@ public class EnemyAIScript : MonoBehaviour
         if (animator) animator.SetTrigger("Decide_Player");
     }
 
-    private void ShootPlayerResult()
+    private void CheckIfPlayerHasDodgeCard()
     {
+        var dispenser = cardsDispence;   // verwijzing naar je card spawner
+        if (dispenser == null) return;
+
+        // Haal de lijst op uit de dispenser
+        List<GameObject> cards = dispenser.spawnedCards;
+        if (cards == null || cards.Count == 0) return;
+
+
+        int cardsToCheck = Mathf.Min(3, cards.Count);
+
+        for (int i = 0; i < cardsToCheck; i++)
+        {
+            GameObject card = cards[i];
+            if (card != null && card.CompareTag("Dodge"))
+            {
+                Debug.Log("Dodge found!");
+
+                if (DodgeScript != null)
+                {
+                    DodgeScript.ChanceToUseDodge();
+                    //pauzeer animatie tot dodge keuze is gemaakt
+                    animator.speed = 0f;
+                }
+                else
+                {
+                    ShootPlayerResult();
+                    DodgeScript?.DisableDodgeChoice();
+                }
+
+                return;
+            }
+        }
+
+        // Geen dodge gevonden = normaal resultaat uitvoeren
+        ShootPlayerResult();
+    }
+
+    public void ShootPlayerResult()
+    {
+        //herstel animatiesnelheid
+        animator.speed = 1f;
+
         //Resultaat op speler schieten (Wordt aangeroepen in animatie event)
         var result = gun != null ? gun.Fire() : default;
 

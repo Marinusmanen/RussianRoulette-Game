@@ -33,7 +33,7 @@ public class PickupGun : MonoBehaviour
                 break;
             case GunPickedUp.Enemy:
                 //DEBUG player only turn
-                //GunToEnemy();
+                GunToEnemy();
                 break;
             case GunPickedUp.Notpickedup:
                 //Not picked up
