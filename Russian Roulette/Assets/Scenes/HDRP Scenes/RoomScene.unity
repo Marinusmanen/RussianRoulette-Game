@@ -462,6 +462,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RoomComplete
       objectReference: {fileID: 0}
+    - target: {fileID: 3848384305296904396, guid: 761b8469e735d4d45a9951744af3e875, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6101965852364955063, guid: 761b8469e735d4d45a9951744af3e875, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -502,6 +506,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8756157778989666955, guid: 761b8469e735d4d45a9951744af3e875, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4542443265284869872, guid: 8ef2c3d7f31ded9499d5fa4ba2fddf92, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
